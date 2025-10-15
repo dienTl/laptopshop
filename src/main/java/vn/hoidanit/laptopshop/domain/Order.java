@@ -1,0 +1,56 @@
+package vn.hoidanit.laptopshop.domain;
+
+import java.util.List;
+
+import org.springframework.jmx.export.annotation.ManagedAttribute;
+
+import jakarta.annotation.Generated;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "orders")
+public class Order {
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private long id;
+
+  private double totalprice;
+
+  @ManyToOne
+  @JoinColumn(name = "user_id")
+  private User user;
+
+  @OneToMany(mappedBy = "order")
+  private List<OrderDetail> orderDetails;
+
+  public long getId() {
+    return id;
+  }
+
+  public void setId(long id) {
+    this.id = id;
+  }
+
+  public double getTotalprice() {
+    return totalprice;
+  }
+
+  public void setTotalprice(double totalprice) {
+    this.totalprice = totalprice;
+  }
+
+  @Override
+  public String toString() {
+    return "Order [id=" + id + ", totalprice=" + totalprice + ", getId()=" + getId() + ", getTotalprice()="
+        + getTotalprice() + ", getClass()=" + getClass() + ", hashCode()=" + hashCode() + ", toString()="
+        + super.toString() + "]";
+  }
+
+}
